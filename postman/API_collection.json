@@ -1,0 +1,1033 @@
+{
+  "info": {
+    "_postman_id": "0c345574-ad1f-4741-a4c8-b1631493e903",
+    "name": "CW2_KitaevaA_Skyeng_API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "41732668"
+  },
+  "item": [
+    {
+      "name": "Расписание",
+      "item": [
+        {
+          "name": "Получение расписания",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Статус-код 201 Created или 200 OK\", function () {\r",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"from\": \"2025-03-10T22:00:00+03:00\",\r\n    \"till\": \"2025-03-16T22:00:00+03:00\",\r\n    \"onlyTypes\": []\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/schedule/events",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "schedule",
+                "events"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Positive checks",
+      "item": [
+        {
+          "name": "Создание ЛС_1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Статус-код 201 Created или 200 OK\", function () {\r",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "{{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"description\": \"API\",\r\n    \"startAt\": \"2025-03-16T10:00:00+03:00\",\r\n    \"endAt\": \"2025-03-16T10:30:00+03:00\",\r\n    \"title\": \"CW_Skyeng\",\r\n    \"backgroundColor\": \"#FFF7C7\",\r\n    \"color\": \"#FAC641\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/schedule/createPersonal",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "schedule",
+                "createPersonal"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC_1_Редактирование названия",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Статус-код 201 или 200\", function () {\r",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "var jsonData = pm.response.json();\r",
+                  "if (jsonData.data && jsonData.data.payload && jsonData.data.payload.id) {\r",
+                  "    pm.environment.set(\"eventId\", jsonData.data.payload.id);\r",
+                  "}\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": 100547076,\r\n    \"description\": \"\",\r\n    \"oldStartAt\": \"2025-03-16T10:00:00+03:00\",\r\n    \"startAt\": \"2025-03-16T10:00:00+03:00\",\r\n    \"endAt\": \"2025-03-16T10:30:00+03:00\",\r\n    \"title\": \"СОБЕС_2025\",\r\n    \"backgroundColor\": \"#FFF7C7\",\r\n    \"color\": \"#FAC641\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/schedule/updatePersonal",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "schedule",
+                "updatePersonal"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC_2_Изменение описания",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Статус-код 201 или 200\", function () {\r",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r",
+                  "});\r",
+                  "\r",
+                  "var jsonData = pm.response.json();\r",
+                  "if (jsonData.data && jsonData.data.payload && jsonData.data.payload.id) {\r",
+                  "    pm.environment.set(\"eventId\", jsonData.data.payload.id);\r",
+                  "}\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": 100547076,\r\n    \"description\": \"Новое описание события\",\r\n    \"oldStartAt\": \"2025-03-16T10:00:00+03:00\",\r\n    \"startAt\": \"2025-03-16T10:00:00+03:00\",\r\n    \"endAt\": \"2025-03-16T10:30:00+03:00\",\r\n    \"title\": \"СОБЕС_2025\",\r\n    \"backgroundColor\": \"#FFF7C7\",\r\n    \"color\": \"#FAC641\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/schedule/updatePersonal",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "schedule",
+                "updatePersonal"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC_3_40 символов название ЛС",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Статус-код 200 OK\", function () {\r",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r",
+                  "});\r",
+                  "\r",
+                  "var jsonData = pm.response.json();\r",
+                  "if (jsonData.data && jsonData.data.payload && jsonData.data.payload.id) {\r",
+                  "    pm.environment.set(\"eventId\", jsonData.data.payload.id);\r",
+                  "}\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": 100547076,\r\n    \"description\": \"Новое описание события\",\r\n    \"oldStartAt\": \"2025-03-16T10:00:00+03:00\",\r\n    \"startAt\": \"2025-03-16T10:00:00+03:00\",\r\n    \"endAt\": \"2025-03-16T10:30:00+03:00\",\r\n    \"title\": \"Название_События_НеБольше_СорокаСимволов\",\r\n    \"backgroundColor\": \"#FFF7C7\",\r\n    \"color\": \"#FAC641\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/schedule/updatePersonal",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "schedule",
+                "updatePersonal"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC_4_500 символов описание ЛС",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Статус-код 201 или 200\", function () {\r",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r",
+                  "});\r",
+                  "\r",
+                  "var jsonData = pm.response.json();\r",
+                  "if (jsonData.data && jsonData.data.payload && jsonData.data.payload.id) {\r",
+                  "    pm.environment.set(\"eventId\", jsonData.data.payload.id);\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": 100547076,\r\n    \"oldStartAt\": \"2025-03-16T10:00:00+03:00\",\r\n    \"startAt\": \"2025-03-16T10:00:00+03:00\",\r\n    \"endAt\": \"2025-03-16T10:30:00+03:00\",\r\n    \"title\": \"Название_События_НеБольше_СорокаСимволов\",\r\n    \"description\": \"лаияпшдвиарлышдпявбидяиллгмаплбиуадшпижЮолуьерфдушкгпрядюколптялокепсюяпьшдягкрвпгшдияюоклыЛьфдгярквпошгушдГИУслоиалипаикшпишдтаоикпшдишдяитмшвкипмшдмтжфктуопжвятпоущртщпжковктшвгишпжтфукоптовкияпшвтюетржгпфжущпткщусоьешиншупдшктпжотжопитжшеиркшжиужгпутщфтпукщэгпрфгужкптжкущотеГПЭЬОВКТОВИТПЭТКФВЩГПТЩВКТПВКИПИокжтущжгаииТВОПОЛИПЖОЯЖИОПЯИВАОЛПИЯВОАПИГЩЯОВТ.ДТДОЛВАТПЩЖРЖЩФТПЩЖТЖЩВАТЖВТПЖЩГУКРТЖПТВКДАОТПЖЩтпЖЩОКВТПЖОЯИЖКИРПШГДОИПАТД.уытпылоыИДуцоТПАОВАИПШДЯОВРТЛДВТПТОМРЖЩЯОВМЬ.ЛТШОВОИМШДЯИОПЮЛ ЮЛОЯП\",\r\n    \"backgroundColor\": \"#FFF7C7\",\r\n    \"color\": \"#FAC641\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/schedule/updatePersonal",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "schedule",
+                "updatePersonal"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC_5_Обновление описания ЛС",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Статус-код 201 или 200\", function () {\r",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r",
+                  "});\r",
+                  "\r",
+                  "var jsonData = pm.response.json();\r",
+                  "if (jsonData.data && jsonData.data.payload && jsonData.data.payload.id) {\r",
+                  "    pm.environment.set(\"eventId\", jsonData.data.payload.id);\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": 100547076,\r\n    \"oldStartAt\": \"2025-03-16T10:00:00+03:00\",\r\n    \"startAt\": \"2025-03-16T10:00:00+03:00\",\r\n    \"endAt\": \"2025-03-16T10:30:00+03:00\",\r\n    \"title\": \"Название_События_НеБольше_СорокаСимволов\",\r\n    \"description\": \"Воркшоп_25\",\r\n    \"backgroundColor\": \"#FFF7C7\",\r\n    \"color\": \"#FAC641\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/schedule/updatePersonal",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "schedule",
+                "updatePersonal"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC_6_Изменение цвета ЛС",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Статус-код 200\", function () {\r",
+                  "    pm.expect(pm.response.code).to.eql(200);\r",
+                  "});\r",
+                  "\r",
+                  "var jsonData = pm.response.json();\r",
+                  "if (jsonData.data && jsonData.data.payload && jsonData.data.payload.id) {\r",
+                  "    pm.environment.set(\"eventId\", jsonData.data.payload.id);\r",
+                  "}\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": 100547076,\r\n    \"oldStartAt\": \"2025-03-16T10:00:00+03:00\",\r\n    \"startAt\": \"2025-03-16T10:00:00+03:00\",\r\n    \"endAt\": \"2025-03-16T10:30:00+03:00\",\r\n    \"title\": \"Название_События_НеБольше_СорокаСимволов\",\r\n    \"description\": \"Воркшоп_25\",\r\n    \"backgroundColor\": \"#F9EBFE\",\r\n    \"color\": \"#D478F1\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/schedule/updatePersonal",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "schedule",
+                "updatePersonal"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC_7_Изменение времени ЛС",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Статус-код 200 OK\", function () {\r",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r",
+                  "});\r",
+                  "\r",
+                  "var jsonData = pm.response.json();\r",
+                  "if (jsonData.data && jsonData.data.payload && jsonData.data.payload.id) {\r",
+                  "    pm.environment.set(\"eventId\", jsonData.data.payload.id);\r",
+                  "}\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": 100547076,\r\n    \"oldStartAt\": \"2025-03-16T10:00:00+03:00\",\r\n    \"startAt\": \"2025-03-16T10:00:00+03:00\",\r\n    \"endAt\": \"2025-03-16T11:00:00+03:00\",\r\n    \"title\": \"Название_События_НеБольше_СорокаСимволов\",\r\n    \"description\": \"Воркшоп_25\",\r\n    \"backgroundColor\": \"#F9EBFE\",\r\n    \"color\": \"#D478F1\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/schedule/updatePersonal",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "schedule",
+                "updatePersonal"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC_8_Изменение даты ЛС",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Статус-код 200 OK\", function () {\r",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r",
+                  "});\r",
+                  "\r",
+                  "var jsonData = pm.response.json();\r",
+                  "if (jsonData.data && jsonData.data.payload && jsonData.data.payload.id) {\r",
+                  "    pm.environment.set(\"eventId\", jsonData.data.payload.id);\r",
+                  "}\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": 100547099,\r\n    \"oldStartAt\": \"2025-03-16T10:00:00+03:00\",\r\n    \"startAt\": \"2025-03-17T10:00:00+03:00\",\r\n    \"endAt\": \"2025-03-17T11:00:00+03:00\",\r\n    \"title\": \"Название_События_НеБольше_СорокаСимволов\",\r\n    \"description\": \"Воркшоп_25\",\r\n    \"backgroundColor\": \"#F9EBFE\",\r\n    \"color\": \"#D478F1\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/schedule/updatePersonal",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "schedule",
+                "updatePersonal"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC_9_Проверка ЛС в общем расписании",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Статус-код 200 OK\", function () {\r",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r",
+                  "});\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n   \"from\": \"2025-03-17T00:00:00+03:00\",\r\n   \"till\": \"2025-03-17T23:59:59+03:00\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/schedule/events",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "schedule",
+                "events"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC_10_Удаление ЛС",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Статус-код 200 OK\", function () {\r",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r",
+                  "});\r",
+                  "\r",
+                  "var jsonData = pm.response.json();\r",
+                  "if (jsonData.data && jsonData.data.payload && jsonData.data.payload.id) {\r",
+                  "    pm.environment.set(\"eventId\", jsonData.data.payload.id);\r",
+                  "}\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": 100547123, \r\n    \"startAt\": \"2025-03-17T10:00:00+03:00\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/schedule/removePersonal",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "schedule",
+                "removePersonal"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Negative checks",
+      "item": [
+        {
+          "name": "Создание ЛС_2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Статус-код 201 Created или 200 OK\", function () {\r",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"description\": \"API\",\r\n    \"startAt\": \"2025-03-16T19:00:00+03:00\",\r\n    \"endAt\": \"2025-03-16T19:30:00+03:00\",\r\n    \"title\": \"Экзамен_2\",\r\n    \"backgroundColor\": \"#FFF7C7\",\r\n    \"color\": \"#FAC641\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/schedule/createPersonal",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "schedule",
+                "createPersonal"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC_11_ЛС без названия",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Статус ответа - 400, 401, 405 или 500\", function () {\r",
+                  "    pm.expect([400, 401, 405, 500]).to.include(pm.response.code);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n   \"id\": 100547132,\r\n   \"description\": \"\",\r\n   \"oldStartAt\": \"2025-03-16T19:00:00+03:00\",\r\n   \"startAt\": \"2025-03-16T19:00:00+03:00\",\r\n   \"endAt\": \"2025-03-16T19:30:00+03:00\",\r\n   \"title\": \"\",\r\n   \"backgroundColor\": \"#FFF7C7\",\r\n   \"color\": \"#FAC641\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/schedule/updatePersonal",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "schedule",
+                "updatePersonal"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC_12_40+ символов в названии ЛС",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Статус ответа - 400, 401, 405 или 500\", function () {\r",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400, 401, 405, 500]);\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n   \"id\": 100547132,\r\n   \"title\": \"Экзамен на суперсложную тему для тестирования\",\r\n   \"description\": \"\",\r\n   \"oldStartAt\": \"2025-03-16T19:00:00+03:00\",\r\n   \"startAt\": \"2025-03-16T19:00:00+03:00\",\r\n   \"endAt\": \"2025-03-16T19:30:00+03:00\",\r\n   \"backgroundColor\": \"#FFF7C7\",\r\n   \"color\": \"#FAC641\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/schedule/updatePersonal",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "schedule",
+                "updatePersonal"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC_13_500+ символов в описании ЛС",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Статус ответа - 400, 401, 405 или 500\", function () {\r",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400, 401, 405, 500]);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n   \"id\": 100547132,\r\n   \"title\": \"Экзамен_2\",\r\n   \"description\": \"APIfhdhg;hnrgnouhguo;zhvo;hO>Nvbf lifihlvudhvjl/SLBgvjuhheFOFHijjgzrijegejzijggjzjgdjfgoi;zhgzrghzidfhnbnnduhgz;uoghnbiludrhfgbrohifnklxm,jE:Hsgvjn/lsj/hrioigjRHgbd/d/SIRPJfbjn/shbf/hsrfih/sgjbfhhba/EHF?SDgv/rsgn/bfhihteihnklrdfbihg?PI:SJjv/fihirhg/fbh'pijzlrhdgpirjhgfhp/klnguoshlvnxbfilhkB.zduhgp/;jSbuo;i/jlkRSGIPhj/sigh'P?ghorepijdfbnuroilhjg/obdfhigp/:SN.lfbhxp/j;gmjlrfi/lksgjlrhg/pzghp/jzpdfhziphpjhhz/rjhzdhzidjh/ijdtji/lkdmfbciohjlkmgrjdfhlnkm,gi/sjvmrzdfipj/g;mDZfoihlkjbmc,hidfjklmprigjfigfjd;iojg'gmd\",\r\n   \"oldStartAt\": \"2025-03-16T19:00:00+03:00\",\r\n   \"startAt\": \"2025-03-16T19:00:00+03:00\",\r\n   \"endAt\": \"2025-03-16T19:30:00+03:00\",\r\n   \"backgroundColor\": \"#FFF7C7\",\r\n   \"color\": \"#FAC641\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/schedule/updatePersonal",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "schedule",
+                "updatePersonal"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC_14_Изменение даты ЛС",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Статус ответа - 400, 401, 405 или 500\", function () {\r",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400, 401, 405, 500]);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n   \"id\": 100547132,\r\n   \"title\": \"Экзамен_2\",\r\n   \"description\": \"\",\r\n   \"oldStartAt\": \"2025-03-16T19:00:00+03:00\",\r\n   \"startAt\": \"2025-03-09T19:00:00+03:00\",\r\n   \"endAt\": \"2025-03-09T19:30:00+03:00\",\r\n   \"backgroundColor\": \"#FFF7C7\",\r\n   \"color\": \"#FAC641\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/schedule/updatePersonal",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "schedule",
+                "updatePersonal"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC_15_Изменение ЛС без поля startAt",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Статус ответа - 400, 401, 405 или 500\", function () {\r",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400, 401, 405, 500]);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n   \"id\": 100547132,\r\n   \"title\": \"Экзамен_2\",\r\n   \"description\": \"\",\r\n   \"oldStartAt\": \"2025-03-16T19:00:00+03:00\",\r\n   \"endAt\": \"2025-03-16T19:30:00+03:00\",\r\n   \"backgroundColor\": \"#FFF7C7\",\r\n   \"color\": \"#FAC641\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/schedule/updatePersonal",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v2",
+                "schedule",
+                "updatePersonal"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "token",
+      "value": "ВСТАВЬТЕ_СВОЙ_ТОКЕН",
+      "type": "string"
+    },
+    {
+      "key": "eventId",
+      "value": "100547076",
+      "type": "string"
+    },
+    {
+      "key": "baseUrl",
+      "value": "https://api-teachers.skyeng.ru",
+      "type": "string"
+    }
+  ]
+}

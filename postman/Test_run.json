@@ -1,0 +1,580 @@
+{
+  "id": "3d48e3f6-7e89-4449-8c35-cc3c19c3737d",
+  "name": "CW2_KitaevaA_Skyeng_API",
+  "timestamp": "2025-03-16T23:34:41.589Z",
+  "collection_id": "41732668-0c345574-ad1f-4741-a4c8-b1631493e903",
+  "folder_id": 0,
+  "environment_id": "0",
+  "totalPass": 13,
+  "delay": "100",
+  "persist": true,
+  "status": "finished",
+  "startedAt": "2025-03-16T23:34:32.971Z",
+  "totalFail": 5,
+  "results": [
+    {
+      "id": "b1554401-b02a-46b1-9477-7916d3e5015a",
+      "name": "Получение расписания",
+      "url": "https://api-teachers.skyeng.ru/v2/schedule/events",
+      "time": 1341,
+      "responseCode": {
+        "code": 200,
+        "name": "OK"
+      },
+      "tests": {
+        "Статус-код 201 Created или 200 OK": true
+      },
+      "testPassFailCounts": {
+        "Статус-код 201 Created или 200 OK": {
+          "pass": 1,
+          "fail": 0
+        }
+      },
+      "times": [
+        1341
+      ],
+      "allTests": [
+        {
+          "Статус-код 201 Created или 200 OK": true
+        }
+      ]
+    },
+    {
+      "id": "970fa8c2-335c-44ed-91d5-9069ee21fc20",
+      "name": "Создание ЛС_1",
+      "url": "https://api-teachers.skyeng.ru/v2/schedule/createPersonal",
+      "time": 283,
+      "responseCode": {
+        "code": 200,
+        "name": "OK"
+      },
+      "tests": {
+        "Статус-код 201 Created или 200 OK": true
+      },
+      "testPassFailCounts": {
+        "Статус-код 201 Created или 200 OK": {
+          "pass": 1,
+          "fail": 0
+        }
+      },
+      "times": [
+        283
+      ],
+      "allTests": [
+        {
+          "Статус-код 201 Created или 200 OK": true
+        }
+      ]
+    },
+    {
+      "id": "ad9e62cb-a668-47d8-ba4f-509a134d2618",
+      "name": "TC_1_Редактирование названия",
+      "url": "https://api-teachers.skyeng.ru/v2/schedule/updatePersonal",
+      "time": 126,
+      "responseCode": {
+        "code": 200,
+        "name": "OK"
+      },
+      "tests": {
+        "Статус-код 201 или 200": true
+      },
+      "testPassFailCounts": {
+        "Статус-код 201 или 200": {
+          "pass": 1,
+          "fail": 0
+        }
+      },
+      "times": [
+        126
+      ],
+      "allTests": [
+        {
+          "Статус-код 201 или 200": true
+        }
+      ]
+    },
+    {
+      "id": "7783dfc5-1179-4b2c-adf7-bf3160242434",
+      "name": "TC_2_Изменение описания",
+      "url": "https://api-teachers.skyeng.ru/v2/schedule/updatePersonal",
+      "time": 119,
+      "responseCode": {
+        "code": 200,
+        "name": "OK"
+      },
+      "tests": {
+        "Статус-код 201 или 200": true
+      },
+      "testPassFailCounts": {
+        "Статус-код 201 или 200": {
+          "pass": 1,
+          "fail": 0
+        }
+      },
+      "times": [
+        119
+      ],
+      "allTests": [
+        {
+          "Статус-код 201 или 200": true
+        }
+      ]
+    },
+    {
+      "id": "24aeb8b0-feb3-45ba-b0ce-23cc57208f68",
+      "name": "TC_3_40 символов название ЛС",
+      "url": "https://api-teachers.skyeng.ru/v2/schedule/updatePersonal",
+      "time": 123,
+      "responseCode": {
+        "code": 200,
+        "name": "OK"
+      },
+      "tests": {
+        "Статус-код 200 OK": true
+      },
+      "testPassFailCounts": {
+        "Статус-код 200 OK": {
+          "pass": 1,
+          "fail": 0
+        }
+      },
+      "times": [
+        123
+      ],
+      "allTests": [
+        {
+          "Статус-код 200 OK": true
+        }
+      ]
+    },
+    {
+      "id": "d1904326-eb7e-4260-a398-7ce3b7450263",
+      "name": "TC_4_500 символов описание ЛС",
+      "url": "https://api-teachers.skyeng.ru/v2/schedule/updatePersonal",
+      "time": 155,
+      "responseCode": {
+        "code": 200,
+        "name": "OK"
+      },
+      "tests": {
+        "Статус-код 201 или 200": true
+      },
+      "testPassFailCounts": {
+        "Статус-код 201 или 200": {
+          "pass": 1,
+          "fail": 0
+        }
+      },
+      "times": [
+        155
+      ],
+      "allTests": [
+        {
+          "Статус-код 201 или 200": true
+        }
+      ]
+    },
+    {
+      "id": "2dc39bec-00b2-40c4-9b34-35d550a58843",
+      "name": "TC_5_Обновление описания ЛС",
+      "url": "https://api-teachers.skyeng.ru/v2/schedule/updatePersonal",
+      "time": 121,
+      "responseCode": {
+        "code": 200,
+        "name": "OK"
+      },
+      "tests": {
+        "Статус-код 201 или 200": true
+      },
+      "testPassFailCounts": {
+        "Статус-код 201 или 200": {
+          "pass": 1,
+          "fail": 0
+        }
+      },
+      "times": [
+        121
+      ],
+      "allTests": [
+        {
+          "Статус-код 201 или 200": true
+        }
+      ]
+    },
+    {
+      "id": "6424f2c3-d4c0-441e-ba08-e662db997067",
+      "name": "TC_6_Изменение цвета ЛС",
+      "url": "https://api-teachers.skyeng.ru/v2/schedule/updatePersonal",
+      "time": 151,
+      "responseCode": {
+        "code": 200,
+        "name": "OK"
+      },
+      "tests": {
+        "Статус-код 200": true
+      },
+      "testPassFailCounts": {
+        "Статус-код 200": {
+          "pass": 1,
+          "fail": 0
+        }
+      },
+      "times": [
+        151
+      ],
+      "allTests": [
+        {
+          "Статус-код 200": true
+        }
+      ]
+    },
+    {
+      "id": "6c013992-e237-430d-a658-88ff629e4ef4",
+      "name": "TC_7_Изменение времени ЛС",
+      "url": "https://api-teachers.skyeng.ru/v2/schedule/updatePersonal",
+      "time": 147,
+      "responseCode": {
+        "code": 200,
+        "name": "OK"
+      },
+      "tests": {
+        "Статус-код 200 OK": true
+      },
+      "testPassFailCounts": {
+        "Статус-код 200 OK": {
+          "pass": 1,
+          "fail": 0
+        }
+      },
+      "times": [
+        147
+      ],
+      "allTests": [
+        {
+          "Статус-код 200 OK": true
+        }
+      ]
+    },
+    {
+      "id": "2e44fe4f-3a99-4d1d-82ef-8e0e383a75ef",
+      "name": "TC_8_Изменение даты ЛС",
+      "url": "https://api-teachers.skyeng.ru/v2/schedule/updatePersonal",
+      "time": 120,
+      "responseCode": {
+        "code": 200,
+        "name": "OK"
+      },
+      "tests": {
+        "Статус-код 200 OK": true
+      },
+      "testPassFailCounts": {
+        "Статус-код 200 OK": {
+          "pass": 1,
+          "fail": 0
+        }
+      },
+      "times": [
+        120
+      ],
+      "allTests": [
+        {
+          "Статус-код 200 OK": true
+        }
+      ]
+    },
+    {
+      "id": "91895c7d-b89c-46c3-bcc6-4dc2efcb9fe5",
+      "name": "TC_9_Проверка ЛС в общем расписании",
+      "url": "https://api-teachers.skyeng.ru/v2/schedule/events",
+      "time": 649,
+      "responseCode": {
+        "code": 200,
+        "name": "OK"
+      },
+      "tests": {
+        "Статус-код 200 OK": true
+      },
+      "testPassFailCounts": {
+        "Статус-код 200 OK": {
+          "pass": 1,
+          "fail": 0
+        }
+      },
+      "times": [
+        649
+      ],
+      "allTests": [
+        {
+          "Статус-код 200 OK": true
+        }
+      ]
+    },
+    {
+      "id": "5ef0cd44-ae32-44c9-83e0-f75cdf8e9293",
+      "name": "TC_10_Удаление ЛС",
+      "url": "https://api-teachers.skyeng.ru/v2/schedule/removePersonal",
+      "time": 129,
+      "responseCode": {
+        "code": 200,
+        "name": "OK"
+      },
+      "tests": {
+        "Статус-код 200 OK": true
+      },
+      "testPassFailCounts": {
+        "Статус-код 200 OK": {
+          "pass": 1,
+          "fail": 0
+        }
+      },
+      "times": [
+        129
+      ],
+      "allTests": [
+        {
+          "Статус-код 200 OK": true
+        }
+      ]
+    },
+    {
+      "id": "5421c536-e885-4f18-a68e-9a5a35d6dd57",
+      "name": "Создание ЛС_2",
+      "url": "https://api-teachers.skyeng.ru/v2/schedule/createPersonal",
+      "time": 214,
+      "responseCode": {
+        "code": 200,
+        "name": "OK"
+      },
+      "tests": {
+        "Статус-код 201 Created или 200 OK": true
+      },
+      "testPassFailCounts": {
+        "Статус-код 201 Created или 200 OK": {
+          "pass": 1,
+          "fail": 0
+        }
+      },
+      "times": [
+        214
+      ],
+      "allTests": [
+        {
+          "Статус-код 201 Created или 200 OK": true
+        }
+      ]
+    },
+    {
+      "id": "12043ad5-dacd-463d-9837-b2d644f2532a",
+      "name": "TC_11_ЛС без названия",
+      "url": "https://api-teachers.skyeng.ru/v2/schedule/updatePersonal",
+      "time": 96,
+      "responseCode": {
+        "code": 200,
+        "name": "OK"
+      },
+      "tests": {
+        "Статус ответа - 400, 401, 405 или 500": false
+      },
+      "testPassFailCounts": {
+        "Статус ответа - 400, 401, 405 или 500": {
+          "pass": 0,
+          "fail": 1
+        }
+      },
+      "times": [
+        96
+      ],
+      "allTests": [
+        {
+          "Статус ответа - 400, 401, 405 или 500": false
+        }
+      ]
+    },
+    {
+      "id": "cecea1ec-10d1-4e09-bfc0-9bec5ab3d5dd",
+      "name": "TC_12_40+ символов в названии ЛС",
+      "url": "https://api-teachers.skyeng.ru/v2/schedule/updatePersonal",
+      "time": 97,
+      "responseCode": {
+        "code": 200,
+        "name": "OK"
+      },
+      "tests": {
+        "Статус ответа - 400, 401, 405 или 500": false
+      },
+      "testPassFailCounts": {
+        "Статус ответа - 400, 401, 405 или 500": {
+          "pass": 0,
+          "fail": 1
+        }
+      },
+      "times": [
+        97
+      ],
+      "allTests": [
+        {
+          "Статус ответа - 400, 401, 405 или 500": false
+        }
+      ]
+    },
+    {
+      "id": "75549972-d7d1-4b7c-a982-fbb1f4db4512",
+      "name": "TC_13_500+ символов в описании ЛС",
+      "url": "https://api-teachers.skyeng.ru/v2/schedule/updatePersonal",
+      "time": 96,
+      "responseCode": {
+        "code": 200,
+        "name": "OK"
+      },
+      "tests": {
+        "Статус ответа - 400, 401, 405 или 500": false
+      },
+      "testPassFailCounts": {
+        "Статус ответа - 400, 401, 405 или 500": {
+          "pass": 0,
+          "fail": 1
+        }
+      },
+      "times": [
+        96
+      ],
+      "allTests": [
+        {
+          "Статус ответа - 400, 401, 405 или 500": false
+        }
+      ]
+    },
+    {
+      "id": "f3288dc2-e950-4893-b565-5f39e81faffb",
+      "name": "TC_14_Изменение даты ЛС",
+      "url": "https://api-teachers.skyeng.ru/v2/schedule/updatePersonal",
+      "time": 127,
+      "responseCode": {
+        "code": 200,
+        "name": "OK"
+      },
+      "tests": {
+        "Статус ответа - 400, 401, 405 или 500": false
+      },
+      "testPassFailCounts": {
+        "Статус ответа - 400, 401, 405 или 500": {
+          "pass": 0,
+          "fail": 1
+        }
+      },
+      "times": [
+        127
+      ],
+      "allTests": [
+        {
+          "Статус ответа - 400, 401, 405 или 500": false
+        }
+      ]
+    },
+    {
+      "id": "5b67ffff-e604-4ded-bdbd-b88aff905612",
+      "name": "TC_15_Изменение ЛС без поля startAt",
+      "url": "https://api-teachers.skyeng.ru/v2/schedule/updatePersonal",
+      "time": 96,
+      "responseCode": {
+        "code": 200,
+        "name": "OK"
+      },
+      "tests": {
+        "Статус ответа - 400, 401, 405 или 500": false
+      },
+      "testPassFailCounts": {
+        "Статус ответа - 400, 401, 405 или 500": {
+          "pass": 0,
+          "fail": 1
+        }
+      },
+      "times": [
+        96
+      ],
+      "allTests": [
+        {
+          "Статус ответа - 400, 401, 405 или 500": false
+        }
+      ]
+    }
+  ],
+  "count": 1,
+  "totalTime": 4190,
+  "collection": {
+    "requests": [
+      {
+        "id": "b1554401-b02a-46b1-9477-7916d3e5015a",
+        "method": "POST"
+      },
+      {
+        "id": "970fa8c2-335c-44ed-91d5-9069ee21fc20",
+        "method": "POST"
+      },
+      {
+        "id": "ad9e62cb-a668-47d8-ba4f-509a134d2618",
+        "method": "POST"
+      },
+      {
+        "id": "7783dfc5-1179-4b2c-adf7-bf3160242434",
+        "method": "POST"
+      },
+      {
+        "id": "24aeb8b0-feb3-45ba-b0ce-23cc57208f68",
+        "method": "POST"
+      },
+      {
+        "id": "d1904326-eb7e-4260-a398-7ce3b7450263",
+        "method": "POST"
+      },
+      {
+        "id": "2dc39bec-00b2-40c4-9b34-35d550a58843",
+        "method": "POST"
+      },
+      {
+        "id": "6424f2c3-d4c0-441e-ba08-e662db997067",
+        "method": "POST"
+      },
+      {
+        "id": "6c013992-e237-430d-a658-88ff629e4ef4",
+        "method": "POST"
+      },
+      {
+        "id": "2e44fe4f-3a99-4d1d-82ef-8e0e383a75ef",
+        "method": "POST"
+      },
+      {
+        "id": "91895c7d-b89c-46c3-bcc6-4dc2efcb9fe5",
+        "method": "POST"
+      },
+      {
+        "id": "5ef0cd44-ae32-44c9-83e0-f75cdf8e9293",
+        "method": "POST"
+      },
+      {
+        "id": "5421c536-e885-4f18-a68e-9a5a35d6dd57",
+        "method": "POST"
+      },
+      {
+        "id": "12043ad5-dacd-463d-9837-b2d644f2532a",
+        "method": "POST"
+      },
+      {
+        "id": "cecea1ec-10d1-4e09-bfc0-9bec5ab3d5dd",
+        "method": "POST"
+      },
+      {
+        "id": "75549972-d7d1-4b7c-a982-fbb1f4db4512",
+        "method": "POST"
+      },
+      {
+        "id": "f3288dc2-e950-4893-b565-5f39e81faffb",
+        "method": "POST"
+      },
+      {
+        "id": "5b67ffff-e604-4ded-bdbd-b88aff905612",
+        "method": "POST"
+      }
+    ]
+  }
+}
